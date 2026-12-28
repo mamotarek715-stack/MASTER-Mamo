@@ -1,4 +1,4 @@
-name: Deploy MASTER PLEASE
+name: Deploy MASTER-Mamo
 
 on:
   push:
