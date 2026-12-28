@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="theme-color" content="#0f172a">
     <meta name="description" content="MASTER PLEASE - بوابتك التعليمية">
 
@@ -14,7 +13,8 @@
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="style.css">
+    <!-- ملف التصميم -->
+    <link rel="stylesheet" href="public/style.css">
 </head>
 
 <body>
@@ -64,9 +64,7 @@
             </h2>
 
             <div class="shortcuts" id="shortcutsGrid">
-
-                <!-- الاختصارات ينشئها app.js -->
-
+                <!-- الاختصارات يضيفها app.js -->
             </div>
 
         </section>
@@ -79,25 +77,21 @@
             </h2>
 
             <div class="resource-card">
-
                 <i class="fa-solid fa-graduation-cap"></i>
 
                 <div>
                     <h3>Khan Academy</h3>
                     <p>مصادر تعليمية ودروس متنوعة.</p>
                 </div>
-
             </div>
 
             <div class="resource-card">
-
                 <i class="fa-solid fa-globe"></i>
 
                 <div>
                     <h3>Wikipedia</h3>
                     <p>موسوعة معرفية متعددة المجالات.</p>
                 </div>
-
             </div>
 
         </section>
@@ -108,14 +102,12 @@
             <h3>مشغل الفيديو</h3>
 
             <div id="videoContainer">
-
                 <iframe
                     id="videoFrame"
                     src=""
                     title="مشغل الفيديو"
-                    allowfullscreen
-                ></iframe>
-
+                    allowfullscreen>
+                </iframe>
             </div>
 
             <button id="closePlayer" type="button">
@@ -131,22 +123,22 @@
             <iframe
                 id="mainFrame"
                 src=""
-                title="نافذة الموقع"
-            ></iframe>
+                title="نافذة الموقع">
+            </iframe>
 
         </section>
 
         <footer class="footer">
 
             <p>MASTER PLEASE © 2026</p>
-
             <p>بوابتك نحو المعرفة والتطور</p>
 
         </footer>
 
     </main>
 
-    <script src="app.js"></script>
+    <!-- ملف JavaScript -->
+    <script src="public/app.js"></script>
 
 </body>
 </html>
