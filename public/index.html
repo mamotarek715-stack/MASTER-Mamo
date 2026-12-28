@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="MASTER PLEASE - بوابتك التعليمية">
+
     <title>MASTER PLEASE | البوابة التعليمية</title>
 
-    <meta name="description" content="MASTER PLEASE - بوابتك للموارد والمواقع التعليمية">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -18,19 +21,21 @@
 
     <main class="container">
 
-        <header class="header">
-            <div class="logo">
+        <header>
+            <h1>
                 <i class="fa-solid fa-rocket"></i>
-            </div>
+                MASTER PLEASE
+            </h1>
 
-            <h1>MASTER PLEASE</h1>
             <p>بوابتك إلى عالم المعرفة والتعلم</p>
         </header>
 
         <section class="search-section">
-            <h2>ابحث عن المعرفة</h2>
+
+            <h2>ابحث عن موقع أو معلومة</h2>
 
             <div class="search-box">
+
                 <input
                     type="text"
                     id="searchInput"
@@ -38,18 +43,21 @@
                     autocomplete="off"
                 >
 
-                <button id="searchBtn">
+                <button id="searchBtn" type="button">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     بحث
                 </button>
+
             </div>
 
             <p id="hint" class="hint">
-                ابحث عن المواقع والموارد التعليمية.
+                اكتب ما تريد البحث عنه.
             </p>
+
         </section>
 
         <section class="shortcuts-section">
+
             <h2>
                 <i class="fa-solid fa-bolt"></i>
                 الاختصارات السريعة
@@ -57,55 +65,83 @@
 
             <div class="shortcuts" id="shortcutsGrid">
 
-                <a class="shortcut" href="https://www.google.com" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-google"></i>
-                    <span>Google</span>
-                </a>
-
-                <a class="shortcut" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-youtube"></i>
-                    <span>YouTube</span>
-                </a>
-
-                <a class="shortcut" href="https://www.khanacademy.org" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <span>Khan Academy</span>
-                </a>
-
-                <a class="shortcut" href="https://ar.wikipedia.org" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-wikipedia-w"></i>
-                    <span>Wikipedia</span>
-                </a>
+                <!-- الاختصارات ينشئها app.js -->
 
             </div>
+
         </section>
 
         <section class="resources-section">
+
             <h2>
                 <i class="fa-solid fa-book-open"></i>
                 موارد تعليمية
             </h2>
 
             <div class="resource-card">
-                <i class="fa-solid fa-book"></i>
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
                 <div>
-                    <h3>مصادر التعلم</h3>
-                    <p>اكتشف مصادر تعليمية تساعدك على التعلم.</p>
+                    <h3>Khan Academy</h3>
+                    <p>مصادر تعليمية ودروس متنوعة.</p>
                 </div>
+
             </div>
 
             <div class="resource-card">
-                <i class="fa-solid fa-video"></i>
+
+                <i class="fa-solid fa-globe"></i>
+
                 <div>
-                    <h3>الفيديوهات التعليمية</h3>
-                    <p>انتقل إلى المصادر الرسمية للفيديوهات التعليمية.</p>
+                    <h3>Wikipedia</h3>
+                    <p>موسوعة معرفية متعددة المجالات.</p>
                 </div>
+
             </div>
+
+        </section>
+
+        <section class="player-area" id="playerArea"
+            style="display: none;">
+
+            <h3>مشغل الفيديو</h3>
+
+            <div id="videoContainer">
+
+                <iframe
+                    id="videoFrame"
+                    src=""
+                    title="مشغل الفيديو"
+                    allowfullscreen
+                ></iframe>
+
+            </div>
+
+            <button id="closePlayer" type="button">
+                <i class="fa-solid fa-xmark"></i>
+                إغلاق
+            </button>
+
+        </section>
+
+        <section class="browser-frame" id="browserFrame"
+            style="display: none;">
+
+            <iframe
+                id="mainFrame"
+                src=""
+                title="نافذة الموقع"
+            ></iframe>
+
         </section>
 
         <footer class="footer">
+
             <p>MASTER PLEASE © 2026</p>
+
             <p>بوابتك نحو المعرفة والتطور</p>
+
         </footer>
 
     </main>
