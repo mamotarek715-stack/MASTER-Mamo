@@ -5,18 +5,21 @@
     --accent-color: #3b82f6;
     --accent-hover: #2563eb;
     --border-color: #334155;
+    --muted-color: #94a3b8;
 }
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: var(--bg-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top, #172554 0%, transparent 45%),
+        var(--bg-color);
     color: var(--text-color);
-    margin: 0;
-    padding: 0;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -35,20 +38,37 @@ header {
 
 header h1 {
     color: var(--accent-color);
-    font-size: 2.5rem;
-    margin: 12px 0;
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    margin-bottom: 12px;
     letter-spacing: 1px;
 }
 
+header h1 i {
+    margin-left: 8px;
+}
+
 header p {
-    color: #94a3b8;
-    margin-bottom: 25px;
+    color: var(--muted-color);
+    font-size: 15px;
+}
+
+.search-section,
+.shortcuts-section,
+.resources-section {
+    margin-top: 28px;
+}
+
+.search-section h2,
+.shortcuts-section h2,
+.resources-section h2 {
+    text-align: right;
+    font-size: 19px;
+    margin-bottom: 16px;
 }
 
 .search-box {
     display: flex;
     gap: 10px;
-    margin-bottom: 15px;
     flex-wrap: wrap;
 }
 
@@ -56,26 +76,33 @@ header p {
     flex: 1;
     min-width: 180px;
     padding: 15px 18px;
-    border-radius: 10px;
+    border-radius: 12px;
     border: 1px solid var(--border-color);
     background: var(--card-bg);
     color: white;
     font-size: 16px;
     outline: none;
+    transition: 0.2s;
 }
 
 .search-box input:focus {
     border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px #3b82f633;
+}
+
+.search-box input::placeholder {
+    color: #64748b;
 }
 
 .search-box button,
 #closePlayer {
-    padding: 13px 22px;
+    padding: 14px 22px;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--accent-color);
     color: white;
     font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
     transition: 0.2s;
 }
@@ -83,48 +110,52 @@ header p {
 .search-box button:hover,
 #closePlayer:hover {
     background: var(--accent-hover);
+    transform: translateY(-2px);
 }
 
-.shortcuts-section,
-.resources-section {
-    margin-top: 35px;
-}
-
-.shortcuts-section h2,
-.resources-section h2 {
+.hint {
     text-align: right;
-    font-size: 20px;
-    margin-bottom: 18px;
+    color: var(--muted-color);
+    font-size: 13px;
+    margin-top: 12px;
 }
 
 .shortcuts {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 14px;
 }
 
 .shortcut {
-    background: var(--card-bg);
+    min-height: 115px;
+    background: linear-gradient(145deg, #1e293b, #172554);
     border: 1px solid var(--border-color);
-    border-radius: 14px;
-    padding: 22px 10px;
+    border-radius: 16px;
+    padding: 20px 10px;
     color: var(--text-color);
     text-decoration: none;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 12px;
-    transition: 0.25s;
+    transition: 0.25s ease;
 }
 
 .shortcut i {
-    font-size: 30px;
     color: var(--accent-color);
+    font-size: 30px;
+}
+
+.shortcut span {
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .shortcut:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
     border-color: var(--accent-color);
+    box-shadow: 0 8px 25px #00000030;
 }
 
 .resource-card {
@@ -137,39 +168,44 @@ header p {
     align-items: center;
     gap: 18px;
     text-align: right;
+    transition: 0.2s;
+}
+
+.resource-card:hover {
+    border-color: var(--accent-color);
 }
 
 .resource-card > i {
     color: var(--accent-color);
-    font-size: 25px;
+    font-size: 27px;
+    min-width: 30px;
 }
 
 .resource-card h3 {
-    margin: 0 0 7px;
+    font-size: 16px;
+    margin-bottom: 6px;
 }
 
 .resource-card p {
-    color: #94a3b8;
-    margin: 0;
-    font-size: 14px;
-}
-
-.hint {
-    color: #94a3b8;
+    color: var(--muted-color);
     font-size: 13px;
+    line-height: 1.6;
 }
 
 .player-area,
 .browser-frame {
     margin-top: 25px;
-    padding: 15px;
+    padding: 16px;
     background: var(--card-bg);
     border: 1px solid var(--border-color);
-    border-radius: 14px;
+    border-radius: 16px;
 }
 
-#videoContainer,
-#mainFrame {
+.player-area h3 {
+    margin-bottom: 15px;
+}
+
+#videoContainer {
     width: 100%;
     aspect-ratio: 16 / 9;
 }
@@ -182,16 +218,21 @@ header p {
     border-radius: 10px;
 }
 
+#mainFrame {
+    aspect-ratio: 16 / 9;
+}
+
 #closePlayer {
     margin-top: 15px;
 }
 
 .footer {
-    margin-top: 50px;
-    padding: 20px;
+    margin-top: 45px;
+    padding: 22px 10px;
     border-top: 1px solid var(--border-color);
     color: #64748b;
     font-size: 13px;
+    line-height: 2;
 }
 
 @media (max-width: 600px) {
@@ -199,12 +240,13 @@ header p {
         padding: 15px;
     }
 
-    header h1 {
-        font-size: 2rem;
+    header {
+        padding: 28px 5px;
     }
 
     .shortcuts {
         grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
     }
 
     .search-box {
@@ -213,5 +255,9 @@ header p {
 
     .search-box button {
         width: 100%;
+    }
+
+    .resource-card {
+        padding: 15px;
     }
 }
